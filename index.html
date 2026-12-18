@@ -49,6 +49,51 @@
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .motion-ready .dt-reveal{opacity:1;transform:none}
 }
+
+/* Fundo inspirado nas trilhas luminosas da referência: fluxo azul e ciano */
+@keyframes dt-lightflow{
+  0%{transform:translate3d(-3%,2%,0) scale(1);background-position:0% 50%,100% 50%,50% 0%}
+  50%{transform:translate3d(3%,-2%,0) scale(1.06);background-position:100% 48%,0% 52%,50% 100%}
+  100%{transform:translate3d(-3%,2%,0) scale(1);background-position:0% 50%,100% 50%,50% 0%}
+}
+@keyframes dt-particleflow{
+  0%{background-position:0 0,35px 70px,110px 20px,0 0;opacity:.38;transform:translateY(0)}
+  50%{background-position:90px -55px,-30px 20px,180px 95px,0 0;opacity:.72;transform:translateY(-8px)}
+  100%{background-position:180px -110px,-95px -30px,250px 170px,0 0;opacity:.38;transform:translateY(0)}
+}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#020711}
+.hero:before{
+ content:"";position:absolute;z-index:0;inset:-28%;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse 58% 17% at 77% 43%,rgba(0,238,220,.30),transparent 72%),
+ radial-gradient(ellipse 60% 13% at 72% 51%,rgba(0,170,255,.38),transparent 72%),
+ radial-gradient(ellipse 62% 16% at 38% 67%,rgba(24,83,255,.34),transparent 72%),
+ linear-gradient(158deg,transparent 39%,rgba(0,201,255,.08) 43%,rgba(0,218,255,.34) 44%,rgba(0,112,255,.12) 45%,transparent 49%),
+ linear-gradient(164deg,transparent 47%,rgba(24,94,255,.10) 50%,rgba(0,194,255,.28) 51%,rgba(0,132,255,.10) 52%,transparent 56%);
+ background-size:150% 150%,145% 145%,150% 150%,180% 180%,190% 190%;
+ filter:blur(18px);opacity:.95;
+ animation:dt-lightflow 19s ease-in-out infinite;
+}
+.hero:after{
+ content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(circle,rgba(105,220,255,.85) 0 1px,transparent 2px),
+ radial-gradient(circle,rgba(0,174,255,.7) 0 1.5px,transparent 3px),
+ radial-gradient(circle,rgba(35,104,255,.75) 0 1px,transparent 2px),
+ linear-gradient(165deg,transparent 43%,rgba(0,197,255,.10) 44%,rgba(50,160,255,.22) 44.3%,transparent 45.2%,transparent 51%,rgba(0,214,225,.13) 52%,transparent 53%);
+ background-size:150px 130px,230px 190px,310px 240px,100% 100%;
+ opacity:.48;mix-blend-mode:screen;
+ animation:dt-particleflow 26s linear infinite;
+}
+.hero-grid{position:relative;z-index:1}
+@media(max-width:650px){
+ .hero:before{inset:-18%;filter:blur(23px);animation-duration:24s;opacity:.78}
+ .hero:after{opacity:.3;animation-duration:34s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:before,.hero:after{animation:none!important}
+}
 </style><style id="dt-mobile-refinement">
 /* Ajustes responsivos — DuarTecnologia */
 *,*::before,*::after{box-sizing:border-box}
